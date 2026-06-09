@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enquête de satisfaction partenaires — RT Réparation Téléphonie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F28C00;
+    --orange-soft:#FDEFD9;
+    --blue:#5BB7D4;
+    --blue-soft:#E4F3F8;
+    --dark:#1A3A5C;
+    --dark-2:#24507e;
+    --ink:#2b3a48;
+    --muted:#6c7c8a;
+    --line:#e3eaf0;
+    --bg:#eef4f7;
+    --white:#ffffff;
+    --ok:#3aa66b;
+    --radius:14px;
+    --shadow:0 14px 40px rgba(26,58,92,.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Open Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 420px at 85% -10%, var(--blue-soft) 0%, transparent 60%),
+      var(--bg);
+    line-height:1.55;
+    padding:32px 18px 80px;
+  }
+  .shell{max-width:760px;margin:0 auto;}
+
+  /* ---------- En-tête ---------- */
+  .card{
+    background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .head{
+    background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 100%);
+    color:#fff;
+    padding:30px 34px 28px;
+    position:relative;
+  }
+  .head::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+    background:linear-gradient(90deg,var(--orange) 0 55%,var(--blue) 55% 100%);
+  }
+  .brandrow{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .logo{
+    width:54px;height:54px;border-radius:13px;flex:none;
+    background:var(--orange);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Baloo 2",sans-serif;font-weight:700;font-size:23px;color:#fff;
+    letter-spacing:.5px;position:relative;
+    box-shadow:0 6px 16px rgba(242,140,0,.35);
+  }
+  .logo::after{content:"";position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:5px;background:var(--blue);border:3px solid var(--dark);}
+  .brandname{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:18px;line-height:1.1;}
+  .brandsub{font-size:12.5px;color:#bcd2e6;letter-spacing:.3px;}
+  .head h1{
+    font-family:"Baloo 2",sans-serif;font-weight:700;
+    font-size:27px;line-height:1.18;margin:0 0 8px;letter-spacing:-.2px;
+  }
+  .head p{margin:0;color:#d4e3f0;font-size:14.5px;max-width:56ch;}
+
+  /* ---------- Corps ---------- */
+  .body{padding:30px 34px 8px;}
+  .intro{
+    background:var(--orange-soft);
+    border-left:4px solid var(--orange);
+    border-radius:0 10px 10px 0;
+    padding:13px 16px;font-size:13.5px;color:#7a5512;margin-bottom:30px;
+  }
+
+  .block{margin:0 0 30px;}
+  .eyebrow{
+    display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:1.4px;
+    text-transform:uppercase;color:var(--orange);margin-bottom:14px;
+  }
+  .eyebrow .bar{display:inline-block;width:22px;height:2px;background:var(--orange);vertical-align:middle;margin-right:8px;}
+
+  /* ---------- Champs identité ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;}
+  .field{display:flex;flex-direction:column;}
+  .field.full{grid-column:1 / -1;}
+  label{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:6px;}
+  label .req{color:var(--orange);}
+  input[type=text],input[type=email],input[type=month],select,textarea{
+    font-family:inherit;font-size:14.5px;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:10px;
+    padding:11px 13px;background:#fafcfd;transition:border-color .15s,box-shadow .15s;
+    width:100%;
+  }
+  textarea{resize:vertical;min-height:84px;}
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);background:#fff;
+  }
+
+  /* ---------- Lignes de notation ---------- */
+  .rate{
+    border:1.5px solid var(--line);border-radius:12px;padding:15px 16px 14px;margin-bottom:13px;
+    transition:border-color .15s,background .15s;
+  }
+  .rate.answered{border-color:var(--blue);background:#fbfdfe;}
+  .rate .q{font-size:14.5px;font-weight:600;color:var(--dark);margin-bottom:3px;}
+  .rate .hint{font-size:12.5px;color:var(--muted);margin-bottom:11px;}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;}
+  .scale input{position:absolute;opacity:0;width:0;height:0;}
+  .scale label{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    text-align:center;cursor:pointer;margin:0;
+    border:1.5px solid var(--line);border-radius:9px;padding:9px 4px;
+    background:#fff;color:var(--muted);transition:all .14s;min-height:58px;
+  }
+  .scale label .n{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:16px;color:var(--dark);transition:color .14s;}
+  .scale label .t{font-size:10.5px;font-weight:600;line-height:1.15;}
+  .scale label:hover{border-color:var(--blue);background:var(--blue-soft);}
+  .scale input:checked + label{
+    border-color:var(--orange);background:var(--orange);color:#fff;
+    box-shadow:0 5px 14px rgba(242,140,0,.3);
+  }
+  .scale input:checked + label .n{color:#fff;}
+  .scale input:focus-visible + label{box-shadow:0 0 0 3px var(--blue-soft);}
+
+  /* ---------- NPS ---------- */
+  .nps{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin-top:4px;}
+  .nps input{position:absolute;opacity:0;width:0;height:0;}
+  .nps label{
+    margin:0;cursor:pointer;text-align:center;font-family:"Baloo 2",sans-serif;font-weight:700;
+    font-size:15px;color:var(--dark);border:1.5px solid var(--line);border-radius:8px;
+    padding:11px 0;background:#fff;transition:all .14s;
+  }
+  .nps label:hover{border-color:var(--blue);background:var(--blue-soft);}
+  .nps input:checked + label{background:var(--dark);color:#fff;border-color:var(--dark);}
+  .nps input:focus-visible + label{box-shadow:0 0 0 3px var(--blue-soft);}
+  .npsends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:7px;}
+
+  /* ---------- Compteur live ---------- */
+  .meter{
+    position:sticky;bottom:14px;margin:26px 0 4px;
+    background:var(--dark);color:#fff;border-radius:12px;padding:13px 18px;
+    display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(26,58,92,.28);
+  }
+  .meter .lab{font-size:12.5px;color:#c4d6e6;flex:none;}
+  .meter .track{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;}
+  .meter .fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--orange),var(--blue));transition:width .35s ease;}
+  .meter .pct{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:16px;flex:none;min-width:42px;text-align:right;}
+
+  /* ---------- Pied / envoi ---------- */
+  .consent{display:flex;align-items:flex-start;gap:10px;margin:22px 0 6px;font-size:13px;color:var(--ink);}
+  .consent input{margin-top:3px;width:17px;height:17px;accent-color:var(--orange);flex:none;}
+  .actions{padding:8px 34px 32px;}
+  .submit{
+    width:100%;border:none;cursor:pointer;font-family:"Baloo 2",sans-serif;font-weight:700;
+    font-size:16.5px;color:#fff;background:var(--orange);border-radius:12px;padding:16px;
+    transition:transform .12s,box-shadow .12s,background .12s;
+    box-shadow:0 8px 20px rgba(242,140,0,.32);
+  }
+  .submit:hover{background:#e07f00;transform:translateY(-1px);box-shadow:0 11px 24px rgba(242,140,0,.4);}
+  .submit:active{transform:translateY(0);}
+  .note{text-align:center;font-size:12px;color:var(--muted);margin-top:13px;}
+  .foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:24px;}
+  .foot b{color:var(--dark);}
+
+  @media (max-width:560px){
+    body{padding:18px 12px 60px;}
+    .head,.body,.actions{padding-left:20px;padding-right:20px;}
+    .grid{grid-template-columns:1fr;}
+    .scale label .t{font-size:9.5px;}
+    .nps{gap:4px;}
+    .nps label{font-size:13px;padding:9px 0;}
+    .head h1{font-size:23px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="card">
+    <header class="head">
+      <div class="brandrow">
+        <div class="logo">RT</div>
+        <div>
+          <div class="brandname">RT Réparation Téléphonie</div>
+          <div class="brandsub">Seconde vie, second souffle · réseau partenaires</div>
+        </div>
+      </div>
+      <h1>Enquête de satisfaction partenaires</h1>
+      <p>Votre point de vue façonne notre accompagnement. Quelques minutes suffisent pour nous aider à faire évoluer le concept RT à vos côtés.</p>
+    </header>
+
+    <div class="body">
+      <div class="intro">Vos réponses sont transmises directement à l'équipe ETHALIE. Toutes les questions sont facultatives — répondez à celles qui vous parlent.</div>
+
+      <!-- Identification -->
+      <section class="block">
+        <span class="eyebrow"><span class="bar"></span>Votre point de vente</span>
+        <div class="grid">
+          <div class="field">
+            <label for="pdv">Nom du corner / point de vente</label>
+            <input type="text" id="pdv" placeholder="Ex. RT Arles">
+          </div>
+          <div class="field">
+            <label for="enseigne">Enseigne hôte</label>
+            <input type="text" id="enseigne" placeholder="Ex. E.Leclerc Arles">
+          </div>
+          <div class="field">
+            <label for="resp">Nom du responsable</label>
+            <input type="text" id="resp" placeholder="Prénom Nom">
+          </div>
+          <div class="field">
+            <label for="ouverture">Mois d'ouverture du corner</label>
+            <input type="month" id="ouverture">
+          </div>
+          <div class="field full">
+            <label for="email">Email (si vous souhaitez un retour)</label>
+            <input type="email" id="email" placeholder="vous@exemple.fr">
+          </div>
+        </div>
+      </section>
+
+      <!-- Satisfaction par pilier -->
+      <section class="block">
+        <span class="eyebrow"><span class="bar"></span>Votre satisfaction, pilier par pilier</span>
+        <div id="ratings"></div>
+      </section>
+
+      <!-- NPS -->
+      <section class="block">
+        <span class="eyebrow"><span class="bar"></span>Votre recommandation</span>
+        <div class="rate" id="npsBox">
+          <div class="q">Recommanderiez-vous le concept RT à un autre point de vente&nbsp;?</div>
+          <div class="hint">0 = pas du tout · 10 = tout à fait</div>
+          <div class="nps" id="nps"></div>
+          <div class="npsends"><span>Peu probable</span><span>Très probable</span></div>
+        </div>
+      </section>
+
+      <!-- Champs libres -->
+      <section class="block">
+        <span class="eyebrow"><span class="bar"></span>Vos commentaires</span>
+        <div class="grid">
+          <div class="field full">
+            <label for="forts">Ce qui fonctionne le mieux dans le partenariat RT</label>
+            <textarea id="forts" placeholder="Vos points forts, ce que vous appréciez…"></textarea>
+          </div>
+          <div class="field full">
+            <label for="ameliorer">Les axes d'amélioration prioritaires selon vous</label>
+            <textarea id="ameliorer" placeholder="Ce qui mériterait d'évoluer…"></textarea>
+          </div>
+          <div class="field full">
+            <label for="besoins">Vos besoins et attentes pour les prochains mois</label>
+            <textarea id="besoins" placeholder="Formation, outils, approvisionnement, animation…"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compteur -->
+      <div class="meter" aria-hidden="true">
+        <span class="lab">Avancement</span>
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <span class="pct" id="pct">0%</span>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="recontact">
+        <span>J'accepte d'être recontacté(e) par l'équipe ETHALIE pour approfondir mes réponses.</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="submit" id="send">Envoyer mon enquête</button>
+      <div class="note">L'envoi ouvre votre messagerie avec un message pré-rempli à destination de julien@ethalie.fr.</div>
+    </div>
+  </div>
+  <div class="foot"><b>ETHALIE SAS</b> · franchiseur du concept RT Réparation Téléphonie · Guzargues (34)</div>
+</div>
+
+<script>
+  // ----- Piliers évalués -----
+  var piliers = [
+    {id:"demarrage",  q:"Accompagnement au démarrage", hint:"Installation, formation initiale, mise en route du corner"},
+    {id:"technique",  q:"Support technique au quotidien", hint:"Réparations, pièces, SAV, assistance atelier"},
+    {id:"commercial", q:"Accompagnement commercial & animation réseau", hint:"Outils de vente, communication, suivi commercial"},
+    {id:"outils",     q:"Outils numériques", hint:"ATELIO, système de rachat, interfaces de gestion"},
+    {id:"appro",      q:"Approvisionnement", hint:"Pièces détachées, produits reconditionnés, flux de rachat"},
+    {id:"rentabilite",q:"Rentabilité & résultats", hint:"Chiffre d'affaires et marge au regard de vos attentes"},
+    {id:"reactivite", q:"Communication & réactivité des équipes", hint:"Disponibilité et délais de réponse d'ETHALIE"}
+  ];
+  var echelle = [
+    {v:1,t:"Très insatisfait"},
+    {v:2,t:"Insatisfait"},
+    {v:3,t:"Neutre"},
+    {v:4,t:"Satisfait"},
+    {v:5,t:"Très satisfait"}
+  ];
+
+  var wrap = document.getElementById("ratings");
+  piliers.forEach(function(p){
+    var box = document.createElement("div");
+    box.className = "rate";
+    box.dataset.id = p.id;
+    var scale = '<div class="scale">';
+    echelle.forEach(function(e){
+      var rid = p.id + "_" + e.v;
+      scale += '<input type="radio" name="'+p.id+'" id="'+rid+'" value="'+e.v+'" data-label="'+e.t+'">'
+            +  '<label for="'+rid+'"><span class="n">'+e.v+'</span><span class="t">'+e.t+'</span></label>';
+    });
+    scale += '</div>';
+    box.innerHTML = '<div class="q">'+p.q+'</div><div class="hint">'+p.hint+'</div>'+scale;
+    wrap.appendChild(box);
+  });
+
+  // ----- NPS 0 à 10 -----
+  var nps = document.getElementById("nps");
+  for(var i=0;i<=10;i++){
+    var rid="nps_"+i;
+    nps.insertAdjacentHTML("beforeend",
+      '<input type="radio" name="nps" id="'+rid+'" value="'+i+'"><label for="'+rid+'">'+i+'</label>');
+  }
+
+  // ----- Compteur d'avancement -----
+  var totalGroups = piliers.length + 1; // piliers + NPS
+  function refresh(){
+    var done = 0;
+    piliers.forEach(function(p){
+      var sel = document.querySelector('input[name="'+p.id+'"]:checked');
+      var box = document.querySelector('.rate[data-id="'+p.id+'"]');
+      if(sel){ done++; box.classList.add("answered"); } else { box.classList.remove("answered"); }
+    });
+    if(document.querySelector('input[name="nps"]:checked')){ done++; document.getElementById("npsBox").classList.add("answered"); }
+    var pct = Math.round(done/totalGroups*100);
+    document.getElementById("fill").style.width = pct+"%";
+    document.getElementById("pct").textContent = pct+"%";
+  }
+  document.addEventListener("change", refresh);
+  refresh();
+
+  // ----- Envoi par mailto -----
+  document.getElementById("send").addEventListener("click", function(){
+    function val(id){ return (document.getElementById(id).value || "").trim(); }
+    var L = [];
+    L.push("ENQUÊTE DE SATISFACTION — PARTENAIRE RT");
+    L.push("==========================================");
+    L.push("");
+    L.push("Point de vente : " + (val("pdv") || "—"));
+    L.push("Enseigne hôte  : " + (val("enseigne") || "—"));
+    L.push("Responsable    : " + (val("resp") || "—"));
+    L.push("Ouverture      : " + (val("ouverture") || "—"));
+    L.push("Email          : " + (val("email") || "—"));
+    L.push("");
+    L.push("SATISFACTION (1 = très insatisfait · 5 = très satisfait)");
+    L.push("------------------------------------------");
+    piliers.forEach(function(p){
+      var sel = document.querySelector('input[name="'+p.id+'"]:checked');
+      var txt = sel ? (sel.value + "/5 — " + sel.dataset.label) : "non renseigné";
+      L.push("• " + p.q + " : " + txt);
+    });
+    L.push("");
+    var n = document.querySelector('input[name="nps"]:checked');
+    L.push("Recommandation (NPS) : " + (n ? n.value + "/10" : "non renseigné"));
+    L.push("");
+    L.push("COMMENTAIRES");
+    L.push("------------------------------------------");
+    L.push("Points forts :");
+    L.push(val("forts") || "—");
+    L.push("");
+    L.push("Axes d'amélioration :");
+    L.push(val("ameliorer") || "—");
+    L.push("");
+    L.push("Besoins & attentes :");
+    L.push(val("besoins") || "—");
+    L.push("");
+    L.push("Accepte d'être recontacté : " + (document.getElementById("recontact").checked ? "Oui" : "Non"));
+
+    var pdv = val("pdv");
+    var sujet = "Enquête de satisfaction RT" + (pdv ? " — " + pdv : "");
+    var url = "mailto:julien@ethalie.fr"
+            + "?subject=" + encodeURIComponent(sujet)
+            + "&body=" + encodeURIComponent(L.join("\n"));
+    window.location.href = url;
+  });
+</script>
+</body>
+</html>
